@@ -15,6 +15,7 @@ jobs:
           npm i @capacitor/core@8 @capacitor/android@8 three@0.128.0 peerjs@1.5.4
           npm i -D @capacitor/cli@8
           # Librerías dentro de la app en vez del CDN
+          mkdir -p www
           cp node_modules/three/build/three.min.js node_modules/peerjs/dist/peerjs.min.js www/
           sed -i -E 's#https://cdnjs[^"]*/(three|peerjs)\.min\.js#\1.min.js#' www/index.html
           npx cap add android
